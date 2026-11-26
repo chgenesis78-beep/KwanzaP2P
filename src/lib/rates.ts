@@ -1,0 +1,2 @@
+import {readStore} from "./db";
+export async function currentRate(){const db=await readStore();const fallback=db.config.rate;try{const url=process.env.USDT_API_URL||"https://api.binance.com/api/v3/ticker/price?symbol=USDTBRL";const r=await fetch(url,{next:{revalidate:60},signal:AbortSignal.timeout(3500)});if(!r.ok)throw Error("rate");const j=await r.json();const brl=Number(j.price);const aoa=brl*Number(process.env.AOA_PER_BRL||175);if(!Number.isFinite(aoa)||aoa<=0)throw Error("rate");return Math.round(aoa*100)/100;}catch{return fallback;}}

@@ -1,0 +1,4 @@
+import "./globals.css";
+import Link from "next/link";
+export const metadata={title:"BinanceUSDT Angola",description:"Compra e liquidação de USDT em Kwanzas"};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="pt"><body><header className="border-b border-exchange-line bg-exchange-panel"><div className="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between"><Link href="/" className="font-black text-lg"><span className="text-exchange-yellow">B</span> BinanceUSDT Angola</Link><nav className="flex gap-4 text-sm"><Link className="navlink" href="/registar">Registar</Link><Link className="navlink" href="/login">Entrar</Link></nav></div></header><main className="max-w-6xl mx-auto px-5 py-8 min-h-[80vh]">{children}</main><footer className="border-t border-exchange-line text-center text-xs muted p-6">BinanceUSDT Angola · Plataforma independente, não afiliada à Binance.</footer></body></html>}
